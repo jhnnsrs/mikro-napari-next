@@ -181,13 +181,11 @@ class Surface:
     Attributes:
         dataset: The dataset the grid belongs to.
         system: The coordinate system of the grid: a lens' own, or the dataset's.
-        name: What the grid is called, for naming a collection made for it.
         collection: The collection new shapes go into. Made on the first shape.
     """
 
     dataset: str
     system: Any
-    name: str
     collection: str | None = None
     lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
@@ -237,8 +235,8 @@ def create(mikro: Mikro, surface: Surface, drawing: Drawing) -> Any:
     with surface.lock:
         if surface.collection is None:
             surface.collection = str(
-                mikro.create_annotation_collection(
-                    name=f"Drawings on {surface.name}",
+                mikro.create_derived_annotation_collection(
+                    key="drawings",
                     axes=[
                         AxisInput(name=axis.name, type=axis.type, long_name=axis.long_name)
                         for axis in surface.system.axes
@@ -256,6 +254,8 @@ def create(mikro: Mikro, surface: Surface, drawing: Drawing) -> Any:
         vectors=drawing.vectors,
         collection=surface.collection,
         coordinates=_coordinates(drawing),
+        # A person drew it in napari: JUDGED.
+        judged_from=[],
     )
 
 

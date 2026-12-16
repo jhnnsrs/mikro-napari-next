@@ -151,7 +151,7 @@ def test_a_drawn_shape_is_stored_moved_and_deleted_with_the_user(widget, server)
     assert created["kind"] == AnnotationKind.POLYGON
     # A plane: two components per vertex, and the channel is not a place to pin.
     assert created["vectors"] == [[1.0, 2.0], [1.0, 9.0], [6.0, 9.0]] and created["coordinates"] == []
-    assert len(server.called("create_annotation_collection")) == 1
+    assert len(server.called("create_derived_annotation_collection")) == 1
     stored = rois.rows[0].id
 
     moved = list(rois.layer.data)

@@ -25,7 +25,8 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger(__name__)
 
-app = QtApp(identifier, version, logo=logo, clients=[Mikro])
+# Shapes drawn here are a person's judgement: storing them so needs mikro_judge.
+app = QtApp(identifier, version, logo=logo, clients=[Mikro], scopes=["mikro_judge"])
 
 _widget: "MikroNapariWidget | None" = None
 _runtime: Runtime[Any] | None = None

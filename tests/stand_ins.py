@@ -97,9 +97,9 @@ class Server:
         found = self.annotations.get(str(filters.collection), [])
         return tuple(found[pagination.offset : pagination.offset + pagination.limit])
 
-    def create_annotation_collection(self, **arguments: Any) -> SimpleNamespace:
+    def create_derived_annotation_collection(self, **arguments: Any) -> SimpleNamespace:
         """Keeps the collection, with a system of its own tied to what it derives from."""
-        self.calls.append(("create_annotation_collection", arguments))
+        self.calls.append(("create_derived_annotation_collection", arguments))
         own = SimpleNamespace(id=f"s{len(self.calls)}", axes=[])
         collection = SimpleNamespace(id=f"c{len(self.calls)}", coordinate_system=own)
         self.collections.append(collection)

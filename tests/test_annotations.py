@@ -115,14 +115,14 @@ def test_a_napari_shape_mikro_has_no_kind_for_is_refused() -> None:
 
 def test_the_first_drawing_makes_the_collection_and_the_next_reuse_it() -> None:
     server = Server()
-    surface = Surface(dataset="3", system=system("10", "cyx"), name="cells")
+    surface = Surface(dataset="3", system=system("10", "cyx"))
     drawing = Drawing(AnnotationKind.LINE, [[1.0, 2.0], [6.0, 9.0]], {})
 
     annotations.create(server, surface, drawing)
     annotations.create(server, surface, drawing)
 
-    (collection,) = server.called("create_annotation_collection")
-    assert collection["name"] == "Drawings on cells"
+    (collection,) = server.called("create_derived_annotation_collection")
+    assert collection["key"] == "drawings"
     assert [axis.name for axis in collection["axes"]] == ["c", "y", "x"]
     (derived,) = collection["derived_from"]
     assert derived.coordinate_system == "10" and derived.transform.kind == "IDENTITY"
@@ -144,7 +144,7 @@ def test_only_collections_on_this_very_grid_are_read() -> None:
         SimpleNamespace(id="1", coordinate_system=own),
     ]
     server.annotations = {"1": [SimpleNamespace(id="a")], "2": [SimpleNamespace(id="b")]}
-    surface = Surface(dataset="3", system=grid, name="cells")
+    surface = Surface(dataset="3", system=grid)
 
     found = annotations.fetch(server, surface)
 
@@ -157,5 +157,5 @@ def test_every_page_of_a_collection_is_read() -> None:
     server = Server()
     server.collections = [SimpleNamespace(id="1", coordinate_system=grid)]
     server.annotations = {"1": [SimpleNamespace(id=str(index)) for index in range(annotations.PAGE + 5)]}
-    found = annotations.fetch(server, Surface(dataset="3", system=grid, name="cells"))
+    found = annotations.fetch(server, Surface(dataset="3", system=grid))
     assert len(found) == annotations.PAGE + 5

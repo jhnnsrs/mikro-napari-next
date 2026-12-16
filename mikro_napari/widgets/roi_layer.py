@@ -57,7 +57,7 @@ class RoiLayer(QtCore.QObject):
         self.jobs = jobs
         self.mikro = mikro
         self.frame = Frame(plan.dims, plan.space_axes)
-        self.surface = Surface(plan.dataset, plan.system, plan.name)
+        self.surface = Surface(plan.dataset, plan.system)
         self.rows: list[_Row] = []
         self.skipped = 0
         self._syncing = False
