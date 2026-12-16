@@ -1434,16 +1434,16 @@ wheels = [
 
 [[package]]
 name = "kanne"
-version = "2.6.0"
+version = "2.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pint", version = "0.25.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "pint", version = "0.26.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pydantic" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/4f/72/4f948fed59bc1eb0670002e7659bed64de151d86aeee76965382a1cb13bd/kanne-2.6.0.tar.gz", hash = "sha256:948ac31c01dc33a9cc72ad5e01944071ceae0858220a89706adf055a7dd63d70", size = 18620, upload-time = "2026-09-01T21:45:52.91Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d4/1d/5888e68485f5c5396886bd001518fb19c04c42de9e35ee1b33fdef28791a/kanne-2.7.0.tar.gz", hash = "sha256:157ed5ef2d21ff6a4fe378dc7cfb097caa2c59afea81ecb069b53daaca7f16da", size = 18857, upload-time = "2026-12-07T08:27:40.818Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8f/1c/1a55716d3181155b0ff187ad76a39f4c938e7031e54ad7f9b7159099ef65/kanne-2.6.0-py3-none-any.whl", hash = "sha256:e2610c9c5c022d49579d877a61623bbeaa64cdc2889a2e9ced81748178f2e2a2", size = 19784, upload-time = "2026-09-01T21:45:52.037Z" },
+    { url = "https://files.pythonhosted.org/packages/95/63/635c6b45ec79db879d736cc9c38672d4b861b484bac0ff3381d6bd13c7ff/kanne-2.7.0-py3-none-any.whl", hash = "sha256:2643f7a11123ab4f08793778fb1aaded440dee130395d391606802a5408029e8", size = 19985, upload-time = "2026-12-07T08:27:39.797Z" },
 ]
 
 [[package]]
@@ -1586,6 +1586,19 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/21/aa/4fec62eb889d95908f05f253a0d7b9a0fd8c927d616ee1b0333d40c894d7/koil-3.4.1.tar.gz", hash = "sha256:491fce3eb9bd804345d4f961c3a88e3d7f45a0825fc400c0fe53fb59ec20ae26", size = 57409, upload-time = "2026-11-18T14:39:05.401Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/fb/bf/e83245b5f0f188871ff877e8647730654491787b9ff337f97df94875a98f/koil-3.4.1-py3-none-any.whl", hash = "sha256:8e403137818b1ee891e4f1a0b1fd4d96cc7ac9102bbcf09010906a68112d4bea", size = 64963, upload-time = "2026-11-18T14:39:04.301Z" },
+]
+
+[[package]]
+name = "kursiv"
+version = "1.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "markdown-it-py" },
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/f3/cf/e96f817fc951db709a45d603629404502163ec3b95411bbd839a0d985d29/kursiv-1.0.0.tar.gz", hash = "sha256:00005f3898c0e972633351a53358f599f99638ac8849d5df425ce3b3e244cb19", size = 9555, upload-time = "2026-12-12T21:17:59.491Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1e/69/48428ac42ee877aac1263290e708eed8c47af871e74be225381d5c6229a2/kursiv-1.0.0-py3-none-any.whl", hash = "sha256:cc1646d5fc1cba1ca122880fd631c1f676d231ac31edf7ee676065ca162e7530", size = 9998, upload-time = "2026-12-12T21:17:58.858Z" },
 ]
 
 [[package]]
@@ -1792,13 +1805,14 @@ wheels = [
 
 [[package]]
 name = "mikro"
-version = "15.0.0"
+version = "16.1.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "arkitekt-spec" },
     { name = "dask" },
     { name = "fakts" },
     { name = "kanne" },
+    { name = "kursiv" },
     { name = "numcodecs", version = "0.16.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "numcodecs", version = "0.17.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "numpy", version = "2.5.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12' and python_full_version < '4'" },
@@ -1808,14 +1822,14 @@ dependencies = [
     { name = "zarr", version = "3.1.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "zarr", version = "3.4.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a2/e6/d432da001be9624c1d0d5c70bc68cee2b190cd93f623bba8594ae129986e/mikro-15.0.0.tar.gz", hash = "sha256:885d0a2ff1e513678cba1dc8c9df433f33c7c841be5a92fe8aa22bfd164f5a3a", size = 541231, upload-time = "2026-11-25T13:16:28.966Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/54/12/e5456f93972c3466a4a41a0d4083434442b624f0cc6bc6dca560f686ffcc/mikro-16.1.0.tar.gz", hash = "sha256:ac6240120ba71190f35be1e2a50040118028d846d2a2a42bdb2a8016d6e5ee91", size = 784107, upload-time = "2026-12-16T21:48:31.527Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/94/92/59acbba6ac5bc12edf63ee3c48691e26ceab9a81f61f35045c19f6573c33/mikro-15.0.0-py3-none-any.whl", hash = "sha256:29b91b406f35182a9d99167df839f55a52764521e1c707662e17e7c4a41e37e6", size = 561066, upload-time = "2026-11-25T13:16:27.842Z" },
+    { url = "https://files.pythonhosted.org/packages/8c/76/e829c33c1cd6d374985f6d19add9af1021e89e57ae8fef5eb977880e3248/mikro-16.1.0-py3-none-any.whl", hash = "sha256:dbd72826e0e7b342bd12acb8afb90ca4dd5c603e7f017061fa861432468ddaad", size = 806915, upload-time = "2026-12-16T21:48:29.744Z" },
 ]
 
 [[package]]
 name = "mikro-napari"
-version = "0.2.0"
+version = "0.3.0"
 source = { editable = "." }
 dependencies = [
     { name = "arkitekt", extra = ["qt", "rekuest"] },
@@ -1841,7 +1855,7 @@ dev = [
 requires-dist = [
     { name = "arkitekt", extras = ["qt", "rekuest"], specifier = ">=19" },
     { name = "koil", specifier = ">=3.3.6" },
-    { name = "mikro", specifier = ">=15" },
+    { name = "mikro", specifier = ">=16.1" },
     { name = "numpy", specifier = ">=1.26" },
     { name = "qtpy", specifier = ">=2.4.3" },
     { name = "xarray", specifier = ">=2024.11.0" },

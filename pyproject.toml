@@ -1,6 +1,6 @@
 [project]
 name = "mikro-napari"
-version = "0.2.0"
+version = "0.3.0"
 description = "A napari plugin to interact with and provide functionality for a connected arkitekt server"
 readme = "README.md"
 authors = [{ name = "jhnnsrs", email = "jhnnsrs@gmail.com" }]
@@ -13,7 +13,8 @@ dependencies = [
     # 2D ROIs (two-component vertices) need the mikro release after 7.0.0, and
     # "Stream ROIs" the koil release after 3.3.6 (a Qt generator that yields more
     # than once). Raise the floors to those releases once they are out.
-    "mikro>=15",
+    # Drawn shapes are stored as judged data (judged_from): mikro 16.1.
+    "mikro>=16.1",
     "koil>=3.3.6",
     "xarray>=2024.11.0",
     "numpy>=1.26",
